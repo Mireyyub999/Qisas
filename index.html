@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QİSAS • Son sığınacaq</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <canvas id="scene" width="1200" height="720" aria-label="Oyun sahəsi"></canvas>
+  <header>
+    <div class="brand"><svg width="33" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M20 2 37 12V29L20 38 3 29V12Z M14 10 20 16 26 10M20 16V31M11 16 16 19V26L11 29M29 16 24 19V26L29 29"/>
+    </svg><span id="label">SON SIĞINACAQ</span></div>
+    <button id="council" hidden>♛ Krallıqlar</button><button id="sound">Səs açıq</button><button id="pause" hidden>Ⅱ &nbsp; Fasilə</button>
+  </header>
+  <section id="menu">
+    <div class="kicker">BAKI &nbsp; / &nbsp; 2097</div>
+    <h1>QİSAS</h1>
+    <p>Şəhər susdu. Yeraltından gələn xışıltı isə getdikcə yaxınlaşır. Bəşəriyyətin son ümidi sənsən.</p>
+    <nav>
+      <button class="primary" id="start">Hekayə və oyun <b>▶</b></button>
+      <button id="watch">▷ Hekayəyə bax · 00:44</button>
+      <button id="resume" hidden>Dünyanı yüklə</button>
+      <button id="newWorld" hidden>Yeni dünya</button>
+      <div><button id="guide">İdarəetmə</button><button id="rank">Reytinq</button></div>
+    </nav>
+  </section>
+  <footer id="foot"><span id="gen"></span><span id="record"></span></footer>
+  <section id="hud" hidden>
+    <div id="meters">Sağlamlıq <meter id="health"></meter> Fənər <meter id="battery"></meter> Ruh halı <meter id="mind"></meter></div>
+    <strong id="task"></strong><div id="items"></div>
+    <button id="craft" hidden>Emalatxana [C]</button>
+  </section>
+  <section id="tools" hidden>
+    <div id="stats"></div>
+    <div id="missions"></div>
+    <div id="groups"></div>
+    <div id="powers"></div>
+    <div id="hint"></div>
+    <div id="actions">
+      <button id="brush">Fırça · 1</button><button id="speed">Sürət · 1×</button><button id="freeze">Ⅱ</button>
+      <button id="journal">Salnamə</button><button id="save">Saxla</button><button id="load">Yüklə</button>
+    </div>
+  </section>
+  <aside id="message" role="status"></aside>
+  <button id="skip" hidden title="Tərtibatçı sınağı">» &nbsp; Mərhələni keç</button>
+  <dialog id="panel"></dialog>
+  <dialog id="cinema" aria-label="Son siqnal">
+    <section id="screen">
+    <video id="film" controls playsinline preload="metadata" src="siqnal.mp4?v=az3" aria-label="Son siqnal. Azərbaycan dilində yazılı hekayə"></video>
+    <div><button id="leaveFilm">Geri</button><button id="again">Təkrar bax</button><button id="proceed">Oyuna başla →</button></div>
+    </section>
+  </dialog>
+  <audio id="storyVoice" preload="none"></audio>
+</main>
+<section id="pads" hidden aria-label="Toxunma ilə idarəetmə">
+  <button id="walkPad" class="pad" aria-label="Hərəkət et"><span>Hərəkət</span></button>
+  <div id="quick">
+    <button id="torch">Fənər</button>
+    <button id="swap" hidden>Silah ↻</button>
+  </div>
+  <button id="aimPad" class="pad" aria-label="Nişan al və atəş aç"><span id="fireLabel">Nişan</span></button>
+</section>
+<script src="game.js"></script>
+<script src="atlas.js"></script>
+<script src="realms.js"></script>
+</body>
+</html>

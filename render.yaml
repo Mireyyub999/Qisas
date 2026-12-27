@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: qisas-baki-2097
+    runtime: static
+    buildCommand: mkdir -p public && cp *.html *.css *.js *.mp4 *.mp3 public/
+    staticPublishPath: ./public
