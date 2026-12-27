@@ -2,10 +2,13 @@
 <html lang="az">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRtYEAABXRUJQVlA4WAoAAAAgAAAALwAALwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg6AIAABAQAJ0BKjAAMAA+bTCQRiQjIaEuOAswgA2JbACdMsJGhIErH+H26IokIDbHeYDza/65+x3uy/z3pmdRX6C36AenF7MH7lelVSD8X5wzmgJWy3kZnqwuZI9isF6bhVDvaMlLNG2jBZAUhi+d7vCEeU386ij3i/Y8SpP4B7U4s41tPoxGaYhwuy9QAP7/uXA9MzTj/ccm2lHq9sfUqRekvx1CH/SNI8M+w/xgK3Bn+EnSq7rfNCAD45smGbx682VlMXpJ6D3zJgWkm5cOvK8pfXDh1fZ8J/PUvG/td+t4QqRDfRk8u6ej5D9oPTcKPVsdPjYv4YvWzEgeXS27181tIBTXZMdSDikjyz5v8C14Cg66TOUZb87DlaOzTdH/OpiE7cs3I8yVxZ0qdXPQ3C5lVF/3FjphWAFz+MxkAERwmDu5ZL5+JwSeAT97fzX/2N05Wjv/n9hRr4P6B6147s0lbKI4TVaOW2eLvOOIPOItMMd1t1VRrjHPbXvJmVH3Kf6PtU30JxwZgQ384fXL3z6rbgFY84nkN+YE0r+5OGIe/VbH7VurgEAbyj4MxqocqB2yoXqW4CAqe0Scqzj9xr8Bf69pHWqJJnpr+vtPd1HA/snKNMIGSLVH4IyPEqEecK9ceH8vJ2kXF3ZX3EVDJCNBrVpp3X4PVQ9iAc0WfFMXucc2oCe5aouTn/AuQ6Ir53p1Zp14rtpd2RQ5YM888nfMdeGLnk8XxN9+HmOiQ/hsxzlkC6v5/Ye/xPK+uGG+ZwP4W/cLuXier7DMWLyz/VPHhpU+Yl4liUSa42nO3rw6vXqaFZ168Q7cMGrVvcNXsJLttzIBc+s6WgTsoZIIRc7h4zj2eKQ+EtMvhTCIkVoaiH3xj7zlMG3NwjFVXzVpDsCl0s7ZPCmKnvDIS+mAJ/gQo4CfWFoNDcF8YASaiR59RIPiYVgc1w8eO393eYkQgIRi/G8mdM4zR6qMON7KuIUO+9lr/dquhdYAAA==">
+  <meta name="theme-color" content="#070e10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>QİSAS • Son sığınacaq</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=phone3">
 </head>
 <body>
 <main>
@@ -14,7 +17,7 @@
     <div class="brand"><svg width="33" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5">
       <path d="M20 2 37 12V29L20 38 3 29V12Z M14 10 20 16 26 10M20 16V31M11 16 16 19V26L11 29M29 16 24 19V26L29 29"/>
     </svg><span id="label">SON SIĞINACAQ</span></div>
-    <button id="council" hidden>♛ Krallıqlar</button><button id="sound">Səs açıq</button><button id="pause" hidden>Ⅱ &nbsp; Fasilə</button>
+    <button id="council" hidden>♛ Krallıqlar</button><button id="expand" hidden aria-label="Tam ekran">⛶</button><button id="sound">Səs açıq</button><button id="pause" hidden>Ⅱ &nbsp; Fasilə</button>
   </header>
   <section id="menu">
     <div class="kicker">BAKI &nbsp; / &nbsp; 2097</div>
@@ -57,14 +60,14 @@
   <audio id="storyVoice" preload="none"></audio>
 </main>
 <section id="pads" hidden aria-label="Toxunma ilə idarəetmə">
-  <button id="walkPad" class="pad" aria-label="Hərəkət et"><span>Hərəkət</span></button>
+  <button id="walkPad" type="button" class="pad" aria-label="Hərəkət et"><span>Hərəkət</span></button>
   <div id="quick">
     <button id="torch">Fənər</button>
     <button id="swap" hidden>Silah ↻</button>
   </div>
-  <button id="aimPad" class="pad" aria-label="Nişan al və atəş aç"><span id="fireLabel">Nişan</span></button>
+  <button id="aimPad" type="button" class="pad" aria-label="Nişan al və atəş aç"><span id="fireLabel">Nişan</span></button>
 </section>
-<script src="game.js"></script>
+<script src="game.js?v=phone3"></script>
 <script src="atlas.js"></script>
 <script src="realms.js"></script>
 </body>

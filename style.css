@@ -369,3 +369,106 @@ dialog input {
   #pads {bottom:3dvh}
 }
 dialog audio {display:block;width:100%;height:40px;margin-top:10px;color-scheme:dark}
+
+/* Phones: keep the game at its native aspect ratio. In portrait the blank
+   area around the canvas holds the controls and the world editor. */
+@media (any-pointer:coarse),(max-width:760px) {
+  body {background:#060d10;overscroll-behavior:none;touch-action:manipulation}
+  button {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  header {gap:5px}
+  header button {min-height:36px;min-width:36px;padding:6px 9px;font-size:12px}
+  #expand {font-size:20px;line-height:1}
+  #panel {width:min(94vw,540px);max-height:90dvh;overscroll-behavior:contain}
+  #panel button {min-height:42px}
+  #pads {z-index:3}
+  #quick button,#craft {border-radius:10px;border-color:#63837b;background:#0c191ddd}
+  #quick .selected {border-color:#ffb370;color:#ffd2a5}
+  #message {z-index:4;max-width:90%;font-size:12px;text-align:center}
+  #skip {z-index:5}
+  #menu nav button {min-height:34px;font-size:13px}
+  #menu .primary {font-size:15px}
+  #tools {overscroll-behavior:contain;touch-action:pan-y}
+}
+@media (orientation:portrait) and (max-width:1000px) {
+  body {display:block;overflow:hidden}
+  body main,body:has(#pads:not([hidden])) main {
+    width:100%;height:100dvh;aspect-ratio:auto;margin:0;overflow:hidden;
+    --top:max(8px,env(safe-area-inset-top));
+    --bottom:max(8px,env(safe-area-inset-bottom));
+    --stage: min(60vw, 100dvh - var(--top) - var(--bottom) - 308px);
+  }
+  header {top:var(--top);left:3%;right:3%;z-index:2}
+  .brand {font-size:clamp(10px,2.7vw,15px);line-height:1.2;letter-spacing:.05em}
+  .brand svg {width:27px;height:30px;flex-shrink:0}
+  header button {white-space:nowrap}
+  body[data-phase="0"] canvas {height:54%;object-fit:cover;object-position:82% 50%}
+  body[data-phase="0"] main:after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(#04090b85,transparent 12%,transparent 23%,#070e10 54%);
+  }
+  #menu {top:auto;bottom:calc(var(--bottom) + 7dvh);left:7%;width:86%;z-index:1}
+  #menu h1 {font-size:min(23vw,12dvh);margin:1dvh 0}
+  #menu .kicker {font-size:12px}
+  #menu p {font-size:clamp(14px,1.93dvh,18px);max-width:100%;line-height:1.4;margin-bottom:2dvh}
+  #menu nav {width:100%;gap:8px}
+  #menu nav div {gap:8px}
+  #menu nav button {font-size:15px;min-height:clamp(38px,6dvh,54px);padding:9px 14px}
+  #menu nav .primary {font-size:18px}
+  footer {bottom:calc(var(--bottom) + 1dvh);justify-content:space-between;z-index:1;font-size:10px;left:7%;right:7%}
+  main.play canvas {position:absolute;top:calc(var(--top) + 53px);left:50%;transform:translateX(-50%);width:min(100vw,var(--stage) * 5 / 3);height:var(--stage)}
+  #hud,#hud.raised {
+    position:absolute;top:calc(var(--top) + 59px + var(--stage));bottom:auto;left:50%;
+    transform:translateX(-50%);width:96%;padding:8px 4px;line-height:1.6;
+    font-size:13px;background:#0f2023;border:1px solid #2b4345;border-radius:9px;
+  }
+  #meters {font-size:11px;gap:1vw}
+  #items {font-size:11px;white-space:normal}
+  #craft {position:static;padding:6px 18px;font-size:13px}
+  #pads {bottom:calc(max(7px,env(safe-area-inset-bottom)) + 3dvh);left:4%;right:4%}
+  .pad {width:min(31vw,18dvh,148px)}
+  #quick {align-self:center;flex-direction:column}
+  #quick button {min-width:78px;min-height:40px}
+  #skip {top:auto;bottom:calc(21dvh + var(--bottom));right:5%}
+  #message {top:calc(var(--top) + 49px);width:max-content;white-space:normal;padding:7px}
+  body[data-phase="3"] main {--map:min(66vw,37dvh)}
+  body[data-phase="3"] main canvas {
+    width:calc(var(--map) * 1200 / 576);height:calc(var(--map) * 720 / 576);
+    left:50%;transform:translateX(-39%);top:calc(var(--top) + 47px - var(--map) * 84 / 576)
+  }
+  body[data-phase="3"] .brand span {font-size:0}
+  body[data-phase="3"] .brand span:after {content:"Yaradıcı";font-size:12px}
+  #tools {
+    position:absolute;inset:calc(var(--top) + var(--map) + 54px) 2% var(--bottom);
+    width:96%;padding:8px;overflow:auto;display:flex;gap:6px;justify-content:flex-start;
+    border-radius:10px
+  }
+  #tools>* {flex-shrink:0}
+  #stats {white-space:normal;font:600 12px/1.5 Arial}
+  #missions,#hint {font-size:12px;min-height:0}
+  #groups,#powers {display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  #tools button,#powers button {font-size:clamp(11px,3vw,15px);min-height:39px;padding:4px 2px;text-align:center}
+  #powers span {display:block;width:auto;font-size:15px}
+  #actions {gap:4px;grid-template-columns:repeat(3,1fr)}
+  #tools:not([hidden])~#message {bottom:auto;top:calc(var(--top) + 46px);left:50%;font-size:12px;white-space:normal}
+}
+@media (orientation:landscape) and (any-pointer:coarse) {
+  header {top:2%;left:2%;right:2%}
+  #menu {top:15%;left:6%;width:44%}
+  #menu h1 {font-size:min(11cqw,17dvh)}
+  #menu p {font-size:clamp(11px,1.85cqw,16px);max-width:42cqw;line-height:1.32;margin-bottom:1.5cqw}
+  #menu nav {width:36cqw}
+  #menu nav button {padding:5px 8px;min-height:30px}
+  .brand {font-size:11px}
+  #hud,#hud.raised {bottom:max(5px,env(safe-area-inset-bottom));left:50%;max-width:60%;font-size:11px}
+  #hud.raised {bottom:auto;top:13%}
+  #quick {position:fixed;top:calc(5dvh + 38px);left:max(2vw,env(safe-area-inset-left));display:grid}
+  #quick button {min-height:34px}
+  #craft {position:fixed;right:max(2vw,env(safe-area-inset-right));top:calc(5dvh + 38px);bottom:auto;min-height:34px}
+  #hud,#hud.raised {transform:none;left:20%;width:60%}
+  #skip {top:calc(5dvh + 78px)}
+  #tools {width:24%;top:14%;bottom:2%;overflow-y:auto;justify-content:flex-start;gap:5px}
+  #tools>* {flex-shrink:0}
+  #tools button,#powers button {font-size:11px;min-height:30px;padding:4px 1px}
+  #actions {grid-template-columns:repeat(2,1fr)}
+  #stats,#missions,#hint {font-size:10px}
+}

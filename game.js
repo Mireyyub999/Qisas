@@ -192,6 +192,7 @@ function change(next) {
   stopNarration();
   release();
   state = next;
+  document.body.dataset.phase=String(next);
   toast("");
   $("menu").hidden = $("foot").hidden = state !== MENU;
   $("pause").hidden = !state;
@@ -808,10 +809,11 @@ function tick(dt) {
   p.hurt -= dt;
   for (let i = 0; i < 3; i++) p.cool[i] -= dt;
   const held = (a, b) => Number(keys.has(a) || keys.has(b));
-  const dx = touchMove.x || held("KeyD", "ArrowRight") - held("KeyA", "ArrowLeft");
-  const dy = touchMove.y || held("KeyS", "ArrowDown") - held("KeyW", "ArrowUp");
+  const dx = touchMove.id!==null?touchMove.x:held("KeyD", "ArrowRight") - held("KeyA", "ArrowLeft");
+  const dy = touchMove.id!==null?touchMove.y:held("KeyS", "ArrowDown") - held("KeyW", "ArrowUp");
   const loud = (dx || dy) && (touchMove.sprint || keys.has("ShiftLeft") || keys.has("ShiftRight"));
   if (dx || dy) move(p, atan2(dy, dx), dt * (loud ? 212 : 131));
+
   updateTouchAim(p,dx,dy);
   p.a = towards(p, mouse);
   p.battery = clamp(p.battery + dt * (p.lit ? -1.45 : 5), 0, 100);
@@ -999,6 +1001,24 @@ $("load").onclick = () => modal("Dünyanı yüklə", ["Saxlanmamış dəyişikli
 // Each thumb owns its pointer. Releasing one must not interrupt the other.
 let canvasId=null;
 const touchUI=()=>window.matchMedia?.("(any-pointer: coarse), (max-width: 760px)")?.matches;
+document.body.dataset.phase="0";
+// The document contains both joysticks, so fullscreen must include the whole page.
+function sizeControls(){
+  $("expand").hidden=!(touchUI() && document.fullscreenEnabled);
+  $("craft").textContent=touchUI()?"Hazırla":"Emalatxana [C]";
+  $("pause").textContent=touchUI()?"Ⅱ":"Ⅱ  Fasilə";
+  $("pause").setAttribute("aria-label","Fasilə");
+}
+sizeControls();
+window.addEventListener("resize",sizeControls);
+window.addEventListener("orientationchange",release);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)release()});
+$("expand").onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{toast("Tam ekran bu brauzerdə əlçatan deyil.")}
+};
 const touchMove={id:null,x:0,y:0,sprint:false};
 const touchAim={id:null,angle:0,range:180,active:false,manual:false,tap:false};
 function resetPads(){
@@ -1045,7 +1065,8 @@ function bindPad(pad,input){
     if(e.pointerId!==input.id)return;
     input.id=null;
     if(input===touchMove)Object.assign(input,{x:0,y:0,sprint:false});
-    else if(e.type!=="pointerup")input.tap=false;
+    else if(e.type!=="pointerup"){input.tap=false;input.active=false}
+    else if(state===1)input.active=false;
     pad.classList.remove("pressed");
     pad.firstElementChild.style.transform="";
   };
