@@ -1,0 +1,119 @@
+name: Qisas apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/apps.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Android WebView
+        run: |
+          set -euo pipefail
+          node --check game.js
+          mkdir -p classes dex res/drawable
+          grep -o 'data:image/webp;base64,[^"]*' index.html | head -1 | cut -d, -f2 | base64 -d > res/drawable/icon.webp
+          cat > AndroidManifest.xml <<'XML'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="az.qisas.game" android:versionCode="1" android:versionName="1.0">
+            <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35"/>
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <application android:label="QİSAS" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:usesCleartextTraffic="false" android:allowBackup="false" android:hardwareAccelerated="true">
+              <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          XML
+          cat > MainActivity.java <<'JAVA'
+          package az.qisas.game;
+          import android.app.*;
+          import android.os.Bundle;
+          import android.webkit.*;
+          import android.view.View;
+          public final class MainActivity extends Activity {
+            private WebView game;
+            private static final String HOME="https://qisas-baki-2097.onrender.com/";
+            public void onCreate(Bundle data){
+              super.onCreate(data);
+              game=new WebView(this);
+              game.setBackgroundColor(0xff080909);
+              WebSettings s=game.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setAllowFileAccess(false);
+              s.setAllowContentAccess(false);
+              s.setMediaPlaybackRequiresUserGesture(false);
+              game.setWebChromeClient(new WebChromeClient());
+              game.setWebViewClient(new WebViewClient(){
+                public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
+                  return !r.getUrl().toString().startsWith(HOME);
+                }
+                public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){
+                  if(r.isForMainFrame() && !isFinishing()) new AlertDialog.Builder(MainActivity.this)
+                    .setMessage("İnternet bağlantısını yoxlayın.")
+                    .setPositiveButton("Yenidən cəhd et",(d,i)->game.loadUrl(HOME))
+                    .setNegativeButton("Çıx",(d,i)->finish()).show();
+                }
+              });
+              setContentView(game);
+              game.loadUrl(HOME);
+            }
+            public void onWindowFocusChanged(boolean focus){
+              super.onWindowFocusChanged(focus);
+              if(focus)getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN);
+            }
+            protected void onPause(){game.onPause();super.onPause();}
+            protected void onResume(){super.onResume();game.onResume();}
+            protected void onDestroy(){game.destroy();super.onDestroy();}
+          }
+          JAVA
+          sdk=$(find "$ANDROID_HOME/platforms" -name android.jar | sort -V | tail -1)
+          bt=$(dirname "$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)")
+          "$bt/aapt2" compile --dir res -o res.zip
+          "$bt/aapt2" link -I "$sdk" --manifest AndroidManifest.xml -o raw.apk res.zip
+          javac -encoding UTF-8 -source 8 -target 8 -classpath "$sdk" -d classes MainActivity.java
+          "$bt/d8" --lib "$sdk" --min-api 24 --output dex classes/az/qisas/game/*.class
+          (cd dex && zip -q ../raw.apk classes.dex)
+          "$bt/zipalign" -f 4 raw.apk aligned.apk
+          export KS_PASS=$(openssl rand -hex 24)
+          keytool -genkeypair -keystore "$RUNNER_TEMP/qisas.p12" -storepass:env KS_PASS -alias qisas -dname 'CN=Qisas' -keyalg RSA -keysize 3072 -validity 10000
+          "$bt/apksigner" sign --ks "$RUNNER_TEMP/qisas.p12" --ks-pass env:KS_PASS --out Qisas.apk aligned.apk
+          "$bt/apksigner" verify --verbose Qisas.apk
+          "$bt/aapt2" dump badging Qisas.apk | grep launchable-activity
+      - name: Windows launcher
+        run: |
+          cat > launcher.go <<'GO'
+          package main
+          import ("os"; "os/exec"; "path/filepath")
+          func main(){
+            const url="https://qisas-baki-2097.onrender.com/"
+            for _,dir:=range []string{"ProgramFiles(x86)","ProgramFiles","LOCALAPPDATA"}{
+              base:=os.Getenv(dir)
+              if !filepath.IsAbs(base){continue}
+              for _,app:=range []string{"Microsoft/Edge/Application/msedge.exe","Google/Chrome/Application/chrome.exe"}{
+                if exec.Command(filepath.Join(base,app),"--app="+url).Start()==nil{return}
+              }
+            }
+            exec.Command(filepath.Join(os.Getenv("SystemRoot"),"System32","rundll32.exe"),"url.dll,FileProtocolHandler",url).Start()
+          }
+          GO
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w -H=windowsgui' -o Qisas.exe launcher.go
+          file Qisas.exe | grep 'PE32+'
+          sha256sum Qisas.apk Qisas.exe > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Qisas-apps
+          path: |
+            Qisas.apk
+            Qisas.exe
+            SHA256SUMS
