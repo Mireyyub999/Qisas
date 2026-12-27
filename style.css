@@ -472,3 +472,23 @@ dialog audio {display:block;width:100%;height:40px;margin-top:10px;color-scheme:
   #actions {grid-template-columns:repeat(2,1fr)}
   #stats,#missions,#hint {font-size:10px}
 }
+
+#getApp {border-color:#bf5947;color:#ff967e}
+main:has(#menu[hidden]) #getApp {display:none}
+#downloads {width:min(460px,94vw);overflow:auto;overscroll-behavior:contain}
+#downloads .kicker {font-size:12px;margin:4px 0 12px}
+#downloads h2 {margin-bottom:6px}
+#downloads p {padding:0;margin:0 0 18px}
+#downloads a {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:10px;padding:15px;background:#152426;color:#f4f0df;
+  text-decoration:none;border:1px solid #38504e;border-radius:5px;font-weight:bold
+}
+#downloads a:is(:hover,:focus-visible) {border-color:#ff826a;background:#41241f}
+#downloads small {display:block;font:13px/1.4 Arial;color:#bdcbc6;margin-top:4px}
+#downloads strong {white-space:nowrap;font-size:14px;color:#ff927a}
+#downloads button {min-height:44px}
+@media (max-width:420px) {
+  main:has(#menu:not([hidden])) #label {display:none}
+  #getApp {padding-inline:7px}
+}

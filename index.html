@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>QİSAS • Son sığınacaq</title>
-  <link rel="stylesheet" href="style.css?v=phone3">
+  <link rel="stylesheet" href="style.css?v=apps1">
 </head>
 <body>
 <main>
@@ -17,6 +17,7 @@
     <div class="brand"><svg width="33" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5">
       <path d="M20 2 37 12V29L20 38 3 29V12Z M14 10 20 16 26 10M20 16V31M11 16 16 19V26L11 29M29 16 24 19V26L29 29"/>
     </svg><span id="label">SON SIĞINACAQ</span></div>
+    <button id="getApp" aria-haspopup="dialog" aria-controls="downloads">↓ Oyunu endir</button>
     <button id="council" hidden>♛ Krallıqlar</button><button id="expand" hidden aria-label="Tam ekran">⛶</button><button id="sound">Səs açıq</button><button id="pause" hidden>Ⅱ &nbsp; Fasilə</button>
   </header>
   <section id="menu">
@@ -50,6 +51,14 @@
   </section>
   <aside id="message" role="status"></aside>
   <button id="skip" hidden title="Tərtibatçı sınağı">» &nbsp; Mərhələni keç</button>
+  <dialog id="downloads" aria-labelledby="downloadTitle">
+    <div class="kicker">QİSAS &nbsp; / &nbsp; 1.0</div>
+    <h2 id="downloadTitle">Oyunu endir</h2>
+    <p>Hər iki tətbiq üçün internet bağlantısı lazımdır.</p>
+    <a href="/Qisas.apk" download="Qisas.apk"><span>Android<small>Android 7.0 və yuxarı</small></span><strong>APK ↓</strong></a>
+    <a href="/Qisas.exe" download="Qisas.exe"><span>Windows<small>64 bit · Edge və ya Chrome</small></span><strong>EXE ↓</strong></a>
+    <form method="dialog"><button>Bağla</button></form>
+  </dialog>
   <dialog id="panel"></dialog>
   <dialog id="cinema" aria-label="Son siqnal">
     <section id="screen">
@@ -67,6 +76,9 @@
   </div>
   <button id="aimPad" type="button" class="pad" aria-label="Nişan al və atəş aç"><span id="fireLabel">Nişan</span></button>
 </section>
+<script>
+document.getElementById("getApp").onclick = () => document.getElementById("downloads").showModal();
+</script>
 <script src="game.js?v=phone3"></script>
 <script src="atlas.js"></script>
 <script src="realms.js"></script>
